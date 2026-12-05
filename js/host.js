@@ -558,7 +558,7 @@
       const card = document.createElement('div');
       card.className = 'rcard';
       card.style.setProperty('--pc', PLAYER_COLORS[i]);
-      card.innerHTML = '<div class="rname"></div><div class="rtext"></div><div class="qr"></div><div class="rhint">oder auf deinem Handy einfach die Seite neu laden</div>';
+      card.innerHTML = '<div class="rname"></div><div class="rtext"></div><div class="qr"></div><div class="rhint">oder auf Ihrem Handy einfach die Seite neu laden</div>';
       $('.rname', card).textContent = p.name;
       $('.rtext', card).textContent = `${p.name}, scanne diesen Code, um weiterzuspielen`;
       box.append(card);
@@ -952,7 +952,7 @@
     if (!list.length) {
       const li = document.createElement('li');
       li.className = 'empty';
-      li.textContent = 'Noch niemand – scannt den QR-Code!';
+      li.textContent = 'Noch niemand – bitte den QR-Code scannen!';
       ul.append(li);
     }
     for (const p of list) {

@@ -74,7 +74,7 @@
     }
     if (!rejoinToken) { try { localStorage.setItem('tetrisName', name); } catch (e) { /* egal */ } }
     $('#btnJoin').disabled = true;
-    joinMsg(rejoinToken ? 'Verbinde dich wieder …' : 'Verbinde …');
+    joinMsg(rejoinToken ? 'Verbindung wird wiederhergestellt …' : 'Verbinde …');
     stopped = false;
     joining = true;
     helloTries = 0;
@@ -131,7 +131,7 @@
         backToJoin('Raum nicht gefunden. Ist die Beamer-Seite geöffnet und der Code richtig?');
         return;
       }
-      joinMsg('Warte auf den Beamer …');
+      joinMsg('Verbindung zum Beamer …');
       sendHello();
       armHelloTimeout();
     }, HELLO_WAIT);
@@ -241,7 +241,7 @@
       case 'kicked':
         stopped = true;
         stopClient();
-        backToJoin('Du wurdest von der Lehrkraft entfernt.');
+        backToJoin('Sie wurden von der Lehrkraft entfernt.');
         break;
       case 'state':
         applyState(msg);
@@ -309,7 +309,7 @@
       case 'lobby':
         setView('msg');
         $('#info').textContent = `${s.players} dabei`;
-        setStatus('Du bist dabei! 🎮<small>Warte, bis die Lehrkraft Runde 1 startet …</small>');
+        setStatus('Sie sind dabei! 🎮<small>Warten Sie, bis die Lehrkraft Runde 1 startet …</small>');
         break;
       case 'r1-countdown':
         setView('field');
@@ -320,7 +320,7 @@
       case 'r1':
         if (s.qualified) {
           setView('msg');
-          setStatus(`🎉 Geschafft!<small>Du hast ${targetTxt} Punkte erreicht und bist im Finale! Warte kurz …</small>`);
+          setStatus(`🎉 Geschafft!<small>Sie haben ${targetTxt} Punkte erreicht und sind im Finale! Einen Moment …</small>`);
           if (prev === 'r1') vibrate([80, 60, 80, 60, 200]);
         } else {
           setView('field');
@@ -333,10 +333,10 @@
         setView('msg');
         $('#info').textContent = '';
         if (finalist) {
-          setStatus(`🏆 Du bist im FINALE!<small>gegen ${opponents(s)} – schau auf den Beamer.<br>Gleich steuerst du mit diesem Handy.</small>`);
+          setStatus(`🏆 Sie sind im FINALE!<small>gegen ${opponents(s)} – schauen Sie auf den Beamer.<br>Gleich steuern Sie mit diesem Handy.</small>`);
           vibrate([80, 60, 200]);
         } else {
-          setStatus(`Runde 1 ist vorbei!<small>Finale: ${fin}<br>Schau auf den Beamer 👀</small>`);
+          setStatus(`Runde 1 ist vorbei!<small>Finale: ${fin}<br>Schauen Sie auf den Beamer 👀</small>`);
         }
         break;
       case 'countdown':
@@ -374,7 +374,7 @@
     if (!finalist) {
       setView('msg');
       $('#info').textContent = 'Zuschauer/in';
-      let t = `Schau auf den Beamer 👀<small>Finale: ${fin}</small>`;
+      let t = `Schauen Sie auf den Beamer 👀<small>Finale: ${fin}</small>`;
       if (s.phase === 'paused') t = `PAUSE<small>Finale: ${fin}</small>`;
       if (s.phase === 'over') t = `Runde vorbei!<small>${standText(s)}</small>`;
       setStatus(t);
@@ -384,20 +384,20 @@
     const wins = s.wins || [];
     $('#info').textContent = wins.length === 2
       ? `Runden ${wins[s.slot] || 0} : ${wins[1 - s.slot] || 0}`
-      : `Deine Siege: ${wins[s.slot] || 0}`;
+      : `Ihre Siege: ${wins[s.slot] || 0}`;
     const opp = opponents(s);
     if (s.phase === 'countdown') {
       setStatus(s.count ? String(s.count) : '', true);
       if (s.count) vibrate(20);
     } else if (s.phase === 'playing' && s.place) {
-      setStatus(`Ausgeschieden – Platz ${s.place}<small>Schau auf den Beamer, wer gewinnt!</small>`);
+      setStatus(`Ausgeschieden – Platz ${s.place}<small>Schauen Sie auf den Beamer, wer gewinnt!</small>`);
       pad.classList.add('lose');
       vibrate(300);
     } else if (s.phase === 'playing') {
       setStatus(`FINALE<small>gegen ${opp} – schau auf den Beamer!<br><br>👆 Hier tippen = Stein fallen lassen</small>`);
       if (prev === 'countdown') vibrate(80);
     } else if (s.phase === 'paused') {
-      setStatus(s.pauseReason === 'disconnect' ? 'PAUSE<small>Warte auf die Verbindung …</small>' : 'PAUSE');
+      setStatus(s.pauseReason === 'disconnect' ? 'PAUSE<small>Verbindung wird wiederhergestellt …</small>' : 'PAUSE');
     } else if (s.phase === 'over') {
       if (s.result === 'win') {
         pad.classList.add('win');
